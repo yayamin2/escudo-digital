@@ -1,5 +1,4 @@
 import java.util.LinkedList;
-import java.util.Locale;
 
 public class AnalisadorMensagem {
     private LinkedList<RegraFraude> regras;
@@ -13,6 +12,9 @@ public class AnalisadorMensagem {
     }
 
     public LinkedList<RegraFraude> analisar(String mensagem) {
+        if (mensagem == null || mensagem.trim().isEmpty()) {
+            return new LinkedList<>();
+        }
         String texto = tirarAcentos(mensagem.toLowerCase());
         LinkedList<RegraFraude> encontrados = new LinkedList<>();
 
@@ -29,6 +31,6 @@ public class AnalisadorMensagem {
     }
 
     private String tirarAcentos(String texto) {
-        return java.text.Normalizer.normalize(texto, java.text.Normalizer.Form.NFD).replace("\\", "");
+        return java.text.Normalizer.normalize(texto, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "");
     }
 }
