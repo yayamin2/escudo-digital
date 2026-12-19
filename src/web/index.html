@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Escudo Digital — App Anti-Golpe</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-tag">Local • Sem envio de dados</span>
+                <strong>Escudo Digital</strong>
+            </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Seções do aplicativo">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="analisador">
+                Analisador
+            </button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pausa">
+                Pausa 60s
+            </button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="treino">
+                Modo Treino
+            </button>
+        </nav>
+
+        <div class="accessibility-actions">
+            <button type="button" id="btn-fonte" class="chip-btn" aria-pressed="false"
+                    title="Alternar tamanho da fonte">A+
+            </button>
+            <button type="button" id="btn-contraste" class="chip-btn" aria-pressed="false"
+                    title="Alternar alto contraste">Contraste
+            </button>
+        </div>
+    </header>
+
+    <div class="privacy-strip" role="note">
+        <span>🔒 Análise 100% local no navegador. Evite colar CPF, senhas ou dados pessoais.</span>
+    </div>
+
+    <main class="app-main">
+        <section id="tab-analisador" class="tab-panel active" role="tabpanel">
+            <div class="dashboard-grid">
+                <article class="panel panel-input">
+                    <div class="panel-head">
+                        <h1>Triagem de mensagem</h1>
+                        <span class="pill-soft">10 regras</span>
+                    </div>
+                    <p class="muted">Cole o texto suspeito ou use um cenário simulado para testar o motor de risco.</p>
+
+                    <textarea id="mensagem-input" rows="7"
+                              placeholder="Ex.: Central de segurança: sua conta será bloqueada hoje. Instale o AnyDesk e não conte para ninguém..."></textarea>
+
+                    <div class="chips-row" aria-label="Exemplos fictícios">
+                        <button type="button" class="chip-example low" data-exemplo="legitima">Legítima</button>
+                        <button type="button" class="chip-example mid" data-exemplo="leve">Suspeita leve</button>
+                        <button type="button" class="chip-example high" data-exemplo="golpe">Golpe completo</button>
+                    </div>
+
+                    <div class="actions-row">
+                        <button type="button" id="btn-analisar" class="btn-primary">Analisar agora</button>
+                        <button type="button" id="btn-limpar" class="btn-ghost">Limpar</button>
+                    </div>
+                </article>
+
+                <article class="panel panel-diagnostico" aria-live="polite">
+                    <div class="panel-head">
+                        <h2>Diagnóstico</h2>
+                        <span id="badge-risco" class="badge neutral">Aguardando</span>
+                    </div>
+
+                    <div id="estado-vazio" class="empty-state">
+                        <div class="empty-ring" aria-hidden="true">🛡️</div>
+                        <h3>Nenhuma mensagem analisada</h3>
+                        <p class="muted">Digite um texto ao lado ou clique em <strong>Golpe completo</strong> para ver
+                            pontuação, sinais e alerta para a família.</p>
+                    </div>
+
+                    <div id="diagnostico-conteudo" class="oculto">
+                        <div class="score-block">
+                            <div class="score-meta">
+                                <span id="resumo-risco" class="muted"></span>
+                                <strong id="pontuacao-texto">0 pts</strong>
+                            </div>
+                            <div class="meter-track" aria-hidden="true">
+                                <div id="barra-risco" class="meter-fill"></div>
+                            </div>
+                        </div>
+
+                        <div id="lista-sinais" class="signals-list"></div>
+
+                        <div class="alert-box">
+                            <div class="alert-head">
+                                <strong>Alerta para a família</strong>
+                                <button type="button" id="btn-copiar" class="btn-mini">Copiar</button>
+                            </div>
+                            <p id="texto-alerta" class="alert-text"></p>
+                            <span id="feedback-copiar" class="copy-feedback" aria-live="polite"></span>
+                        </div>
+
+                        <button type="button" id="btn-ir-pausa" class="btn-secondary full-width">
+                            Abrir Pausa Guiada de 60s →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="tab-pausa" class="tab-panel" role="tabpanel">
+            <div class="focus-card">
+                <div class="focus-timer-col">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+                            <circle class="ring-bg" cx="80" cy="80" r="68"/>
+                            <circle id="timer-progresso" class="ring-fg" cx="80" cy="80" r="68"/>
+                        </svg>
+                        <div class="ring-label">
+                            <span id="timer-display">60s</span>
+                            <small>antes do Pix</small>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button type="button" id="btn-timer" class="btn-primary">Iniciar pausa</button>
+                        <button type="button" id="btn-timer-reset" class="btn-ghost">Zerar</button>
+                    </div>
+                </div>
+
+                <div class="focus-checklist-col">
+                    <h2>Pausa de 60 segundos</h2>
+                    <p class="muted">A pressa é a principal arma da engenharia social. Confirme cada etapa antes de
+                        transferir:</p>
+
+                    <div class="checklist-progress">
+                        <span id="checklist-status">0 de 4 concluídos</span>
+                        <div class="meter-track thin">
+                            <div id="checklist-barra" class="meter-fill ok"></div>
+                        </div>
+                    </div>
+
+                    <ul class="checklist">
+                        <li><label><input type="checkbox" class="check-pausa"/> Respirei fundo e segurei o Pix por
+                            agora.</label></li>
+                        <li><label><input type="checkbox" class="check-pausa"/> Não cliquei em links nem passei código
+                            SMS ou senha.</label></li>
+                        <li><label><input type="checkbox" class="check-pausa"/> Abri o aplicativo oficial do banco fora
+                            da conversa.</label></li>
+                        <li><label><input type="checkbox" class="check-pausa"/> Falei por ligação com um familiar de
+                            confiança.</label></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-treino" class="tab-panel" role="tabpanel">
+            <div class="treino-card">
+                <div class="treino-header">
+                    <div>
+                        <h2>Modo Treino</h2>
+                        <p class="muted">Identifique se o cenário fictício é golpe ou conversa legítima.</p>
+                    </div>
+                    <div class="treino-stats">
+                        <span id="treino-etapa" class="pill-soft">1 / 4</span>
+                        <strong id="treino-placar">0 acertos</strong>
+                    </div>
+                </div>
+
+                <blockquote id="treino-mensagem" class="quote-box"></blockquote>
+
+                <div class="actions-row">
+                    <button type="button" id="btn-treino-golpe" class="btn-primary">É golpe</button>
+                    <button type="button" id="btn-treino-segura" class="btn-secondary">É legítima</button>
+                    <button type="button" id="btn-treino-proxima" class="btn-ghost oculto">Próximo cenário →</button>
+                </div>
+
+                <div id="treino-feedback" class="feedback-box oculto" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>Escudo Digital • Ferramenta educativa (não substitui o canal oficial do banco).</span>
+        <span>Em caso de Pix suspeito, acione o MED no app oficial e registre B.O.</span>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
