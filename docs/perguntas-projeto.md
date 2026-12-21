@@ -21,14 +21,14 @@ Como verificar o impacto? Deve-se acompanhar quantas análises são feitas, quan
 ## 3. Como o seu projeto funciona?
 
 Percurso principal:
-1. A pessoa cola uma mensagem suspeita ou escolhe um exemplo fictício pronto (código urgente, Pix para "conta segura", link estranho ou mensagem comum com "hoje" e "pix").
+1. A pessoa cola uma mensagem suspeita ou escolhe um exemplo fictício pronto (mensagem legítima do almoço, troca de número ou golpe completo de falsa central).
 2. O sistema procura sinais de engenharia social nas **10 regras** do projeto: urgência, pedido de código, link estranho, Pix para terceiro, ameaça ou bloqueio, segredo, acesso remoto, prêmio fácil, troca de número e falsa central.
 3. Cada sinal encontrado é explicado em linguagem simples, e a soma dos pesos gera um nível de atenção,  **baixo (0–1 ponto), médio (2–4) ou alto (5 ou mais)**, sem afirmar que é ou não é golpe.
 4. A pausa de 60 segundos apresenta um checklist para confirmar a informação no canal oficial do banco antes de qualquer pagamento, parar, não clicar, abrir o app do banco por conta própria (nunca pelo link da mensagem) e falar com uma pessoa de confiança.
 5. Ao final, a pessoa pode copiar um alerta pronto para enviar à família.
 6. No Modo Treino, a pessoa testa cenários simulados em formato de quiz, com placar e feedback imediato.
 
-Exemplo real para análise (mensagem fictícia): *"Sua conta será bloqueada. Informe o codigo agora!"*, sinais de urgência, pedido de código e ameaça somam **8 pontos, atenção alta**. Já uma mensagem comum, sem sinais, resulta em **0 pontos, atenção baixa**. A análise ignora acentos e maiúsculas: "código" e "codigo" são reconhecidos do mesmo jeito, porque golpista também escreve sem acento.
+Exemplo real para análise (mensagem fictícia): *"Sua conta será bloqueada. Informe o codigo agora!"*, sinais de urgência, pedido de código e ameaça somam **8 pontos, atenção alta**. Já a mensagem legítima do exemplo, “Oi! Vamos almoçar amanhã às 12h perto do parque?”, resulta em 0 pontos, atenção baixa. A análise ignora acentos e maiúsculas: "código" e "codigo" são reconhecidos do mesmo jeito, porque golpista também escreve sem acento.
 
 Tecnologias: núcleo em Java orientado a objetos (`RegraFraude`, `AnalisadorMensagem`, `DiagnosticoRisco` e `Main`), porque regras de fraude são naturalmente objetos com nome, palavras-chave, peso e explicação e novas regras entram sem alterar o analisador. Demonstração web interativa publicada na HostGator, com a mesma lógica rodando no navegador, fonte grande e linguagem simples, sem login e sem banco de dados.
 
