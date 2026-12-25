@@ -155,6 +155,8 @@ web/
 
 Consulte o documento de [entendimento do projeto](docs/perguntas-projeto.md), com as respostas às quatro perguntas obrigatórias (motivação, impacto social, funcionamento e pitch), além da bibliografia com as fontes que fundamentam as informações apresentadas.
 
+Certificado de participação no Hackathon de Natal Papo de Dev RJ (1ª edição), pelo projeto Escudo Digital, tema Segurança Pública: [docs/certificado-hackathon.jpg](docs/certificado-hackathon.jpg).
+
 ## Privacidade por desenho
 
 - **Nenhum dado pessoal é coletado, enviado ou guardado**, a análise acontece na própria máquina/navegador da pessoa.
