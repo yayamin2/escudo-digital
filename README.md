@@ -22,7 +22,7 @@ A pessoa cola uma mensagem suspeita que ela recebeu (ou escolhe um exemplo fict�
 
 ## Acesso à entrega
 
-**Demonstração publicada na HostGator:** https://yasminmorenomendes1795534760972.0720238.meusitehostgator.com.br/escudo-digital/
+**Demonstração publicada no GitHub Pages:** https://yayamin2.github.io/escudo-digital/
 
 **Código-fonte:** https://github.com/yayamin2/escudo-digital/tree/main/src
 
@@ -82,7 +82,7 @@ Cada regra tem um peso conforme a gravidade do sinal. A pontuação final é a s
   - `AnalisadorMensagem` — o detetive que procura os sinais na mensagem (com normalização de acentos e maiúsculas);
   - `DiagnosticoRisco` — o laudo, que soma os pesos, define o nível de atenção, monta o checklist da pausa e o alerta para a família;
   - `Main` — a recepção: recebe a mensagem, cadastra as 10 regras e mostra o resultado.
-- **HTML/CSS/JavaScript** — demonstração web em `web/` publicada na HostGator, espelhando as mesmas 10 regras e faixas de risco rodando no navegador (porque hospedagem estática não executa JVM diretamente), com fonte grande, alto contraste e linguagem simples. Sem login, sem banco de dados e sem envio de dados para terceiros.
+- **HTML/CSS/JavaScript** — demonstração web em `web/` publicada no GitHub Pages, espelhando as mesmas 10 regras e faixas de risco rodando no navegador (porque hospedagem estática não executa JVM diretamente), com fonte grande, alto contraste e linguagem simples. Sem login, sem banco de dados e sem envio de dados para terceiros.
 - **Uso de IA declarado**, conforme as regras do Hackathon de Natal Papo de Dev RJ, a IA auxiliou na pesquisa de fontes, na revisão do código e na documentação.
 
 Novas modalidades de golpe entram como **novas regras**, sem refazer o sistema, é assim que o projeto escala, a mesma estrutura pode ser usada por escolas, empresas, prefeituras e instituições financeiras em campanhas de prevenção, e adaptada para e-mail, SMS e redes sociais, assim ajudando as pessoas a evitarem cairem em golpes e também as conscientizando sobre os tipos de mensagens que elas podem receber dos criminosos.
@@ -91,7 +91,7 @@ Novas modalidades de golpe entram como **novas regras**, sem refazer o sistema, 
 
 ### 1. Front-end (navegador)
 
-Abra a demonstração publicada na HostGator ou o arquivo `web/index.html` diretamente no navegador para testar o dashboard, a pausa de 60s e o modo treino. Se preferir servir localmente:
+Abra a demonstração publicada no GitHub Pages ou o arquivo `web/index.html` diretamente no navegador para testar o dashboard, a pausa de 60s e o modo treino. Se preferir servir localmente:
 
 ```
 cd web
@@ -117,7 +117,7 @@ Para testar sem pensar em exemplo, use a mensagem fictícia: `Sua conta será bl
 
 ## Percurso para avaliação
 
-1. Abra a demonstração na HostGator.
+1. Abra a demonstração no GitHub Pages.
 2. Clique em um exemplo fictício, como **Golpe completo**, ou cole a mensagem fictícia `Sua conta será bloqueada. Informe o codigo agora!` e analise.
 3. Confira os sinais encontrados, cada um explicado, e o nível de atenção alto.
 4. Abra a **Pausa de 60 segundos** e percorra o checklist de confirmação no canal oficial.
